@@ -1,23 +1,22 @@
 #!/bin/bash
 
-# Check if we got 2 arguments
-if [ $# -lt 2 ]; then
-    echo "Please provide a file path and a string to write"
+writefile=$1
+writestr=$2
+
+if [ $# -ne 2 ]; then
+    echo "Error: Invalid number of arguments"
     exit 1
 fi
 
-writefile="$1"
-writestr="$2"
+dir=$(dirname "$writefile")
+mkdir -p "$dir"
 
-# Create the folder if it doesn't exist
-mkdir -p "$(dirname "$writefile")"
+echo "$writestr" > "$writefile"
 
-# Write the string into the file
-echo -n "$writestr" > "$writefile"
-
-# Check if the file was created
-if [ ! -f "$writefile" ]; then
-    echo "Error: Could not create file"
+if [ $? -ne 0 ]; then
+    echo "Error: Could not write to file"
     exit 1
 fi
+
+echo "File created successfully: $writefile"
 
